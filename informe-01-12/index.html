@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe Método Tranquilito</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2; --card:#ffffff; --ink:#2a2733; --muted:#6d6878; --line:#e8e2d8;
+  --acc:#5b4b9a; --acc-soft:#ece8f7; --ok:#2f7d55; --ok-soft:#e3f2ea;
+  --warn:#a5661c; --warn-soft:#fbefdc; --bad:#a83a3a; --bad-soft:#f8e3e3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17151c; --card:#211f28; --ink:#ece9f2; --muted:#a39fb0; --line:#34303f;
+    --acc:#b3a5ef; --acc-soft:#2d2840; --ok:#7fd1a5; --ok-soft:#1d3329;
+    --warn:#e8b26a; --warn-soft:#3a2e1c; --bad:#ef8f8f; --bad-soft:#3d2222;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17151c; --card:#211f28; --ink:#ece9f2; --muted:#a39fb0; --line:#34303f;
+  --acc:#b3a5ef; --acc-soft:#2d2840; --ok:#7fd1a5; --ok-soft:#1d3329;
+  --warn:#e8b26a; --warn-soft:#3a2e1c; --bad:#ef8f8f; --bad-soft:#3d2222;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:32px 16px 80px}
+header .kicker{color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+h1{font-size:30px;line-height:1.2;margin:6px 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+h2{font-size:22px;margin:44px 0 12px;padding-top:8px;border-top:2px solid var(--line)}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0}
+.tldr{background:var(--acc-soft);border-color:transparent}
+.tldr li{margin:6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{color:var(--muted);font-size:13px}
+.tablewrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.on{background:var(--ok-soft);color:var(--ok)}
+.off{background:var(--line);color:var(--muted)}
+.win{background:var(--ok-soft);color:var(--ok)}
+.warnt{background:var(--warn-soft);color:var(--warn)}
+.day{border-left:4px solid var(--acc);padding-left:14px;margin:18px 0}
+.day h3{margin-top:0}
+.day ul{padding-left:18px;margin:6px 0}
+.day li{margin:7px 0}
+.why{color:var(--muted);font-size:14px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.ba div{border-radius:10px;padding:10px 12px;font-size:14px}
+.ba .b{background:var(--bad-soft)}
+.ba .a{background:var(--ok-soft)}
+.ba small{display:block;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.06em;opacity:.8}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+.rule .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--acc);color:var(--card);display:grid;place-items:center;font-weight:800;font-size:13px}
+.note{background:var(--warn-soft);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
+ul.check{list-style:none;padding:0}
+ul.check li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line)}
+ul.check li:before{content:"→";position:absolute;left:4px;color:var(--acc);font-weight:800}
+footer{color:var(--muted);font-size:13px;margin-top:48px}
+@media (max-width:560px){h1{font-size:24px}.ba{grid-template-columns:1fr}}
+</style>
+<style>
+.pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.piece{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.piece video,.piece img{width:100%;border-radius:10px;display:block;background:#000}
+.piece h3{margin:10px 0 4px;font-size:16px}
+.piece .why{margin:4px 0}
+.copy{white-space:pre-line;font-size:13px;background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:8px}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.strip img{flex:0 0 78%;scroll-snap-align:start;width:78%}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Método Tranquilito · Informe para Maca y Karen</div>
+  <h1>Del viernes 20-11 a la noche al martes 1-12 a la madrugada</h1>
+  <p class="sub">Sigue al informe anterior (18-11 → 20-11 22:00). Fecha de corte: martes 1-12, 01:35 (hora de Argentina).</p>
+</header>
+
+<div class="card tldr">
+  <strong>En 30 segundos</strong>
+  <ul>
+    <li><b>No hubo ventas nuevas: seguimos en 7.</b> La última fue el viernes 20-11 a las 19:40.</li>
+    <li><b>Los anuncios están frenados por un pago pendiente en Meta.</b> El Test 4 casi no llegó a mostrarse, así que todavía no sabemos si funciona. Es lo primero que hay que destrabar.</li>
+    <li><b>El Método ahora tiene su propia app, ya publicada:</b> la compradora sigue el plan noche por noche, abre sus 5 regalos y ve qué otras guías le pueden servir. Entre la tarde del lunes y la madrugada del martes pasó por 4 versiones.</li>
+    <li><b>Las 7 compradoras ya tienen acceso y les avisamos por mail,</b> pero todavía no entró ninguna. Lograr que entren es lo próximo con la app.</li>
+    <li><b>Los mails llevan a la app</b> y tienen los colores de la marca. Además, se reescribieron 12 para que coincidan con ella.</li>
+    <li><b>Test 5:</b> el carrusel y la imagen están aprobados. Los 3 videos no están cerrados y la tanda quedó en pausa. No se cargó nada en Meta.</li>
+    <li><b>Mercado:</b> la tienda que nos había copiado el nombre ya no está en línea. Aparecieron más tiendas en pesos, pero ninguna se sostiene con fuerza.</li>
+    <li><b>Orgánico:</b> las 21 publicaciones de esta semana están listas. En el último control (lunes 30-11) ninguna estaba programada, y la primera es hoy a las 12:00.</li>
+  </ul>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><b>7</b><span>ventas reales desde el arranque (0 en este período)</span></div>
+  <div class="kpi"><b>$149.910</b><span>vendidos en total: unos $21.416 por compra</span></div>
+  <div class="kpi"><b>~USD 211</b><span>gastados en Meta hasta el 24-11 (último total que tenemos)</span></div>
+  <div class="kpi"><b>0 de 7</b><span>compradoras entraron a la app</span></div>
+</div>
+<p class="why">Lectura honesta: con USD 211 y 7 ventas, cada venta costó unos USD 30 (con los datos del 21-11 daba unos USD 26). Al 24-11, cada una dejaba unos USD 12,50. Seguimos perdiendo plata en cada venta. Para cambiarlo hay que hacer dos cosas a la vez: <b>conseguir ventas más baratas</b>, con anuncios nuevos, y <b>que cada compradora gaste más</b>. Con los anuncios frenados, este período se trabajó sobre todo en lo segundo. Por ahora no hay ventas nuevas que muestren si funciona.</p>
+
+<h2>1. Los anuncios: por qué están frenados</h2>
+<ul>
+  <li><b>Viernes 20-11, 23:33:</b> se apagó el carrusel "¿Otra vez?" del Test 3 por la regla de siempre. Había gastado USD 13,08 con 1 sola venta.</li>
+  <li><b>Sábado 21-11, 03:45:</b> Meta marcó un pago pendiente en la cuenta. Los 3 videos del Test 4 ya estaban aprobados, pero no arrancaban. Los 2 carruseles gastaban centavos. Los anuncios no mostraban errores, así que la causa más probable es el pago.</li>
+  <li><b>Esa misma madrugada se corrigieron los 2 carruseles del Test 4:</b> las imágenes se cortaban en el feed. Se cambiaron por versiones cuadradas y quedaron solo para el feed de Facebook e Instagram.</li>
+  <li><b>Martes 24-11:</b> el Test 4 llevaba gastados unos USD 6,50 en 4 días entre sus 5 anuncios. Con tan poco no se puede decir si funciona. La regla pide USD 10 sin ventas por anuncio para apagarlo. Ese día Matías informó que la publicidad seguía frenada hasta que entrara plata.</li>
+  <li><b>Viernes 27-11 y hoy:</b> el 27-11 no se veía ningún anuncio nuestro en la Biblioteca de Anuncios de Meta. Hoy la cuenta <b>sigue con el pago sin saldar</b>.</li>
+</ul>
+<div class="note"><b>Lo que no podemos saber hoy:</b> con el pago pendiente, Meta no nos deja leer los números de la cuenta. Por eso este informe no incluye el gasto actual, el detalle por anuncio ni el estado de cada uno, tampoco el del video upa, que tiene 2 ventas. Las ventas sí están actualizadas: se leyeron hoy del registro que recibe los avisos de la tienda.</div>
+
+<h3>Cómo quedaron las metas</h3>
+<div class="tablewrap"><table>
+<tr><th>Meta</th><th>Resultado</th><th></th></tr>
+<tr><td>22-11: un anuncio con 2 ventas o más, a menos de USD 10 cada una</td><td>La cumplió el video upa el 20-11, con 2 ventas a unos USD 6,30</td><td><span class="tag win">Cumplida</span></td></tr>
+<tr><td>29-11: 3 anuncios ganadores y un día sin perder plata</td><td>Hay 1 ganador y no hubo ventas nuevas desde el 20-11</td><td><span class="tag warnt">No se cumplió</span></td></tr>
+<tr><td>Antes del 30-11: USD 500 de ganancia por día</td><td>Todavía no hay ganancia</td><td><span class="tag warnt">No se cumplió</span></td></tr>
+</table></div>
+<p class="why">El 24-11 Matías fijó un objetivo más grande a largo plazo: USD 10.000 de ganancia por día. El día a día se sigue midiendo por escalones. Ahora toca conseguir más anuncios ganadores y que cada compra deje más.</p>
+
+<h2>2. La app del Método Tranquilito</h2>
+<p>Hasta ahora la compradora recibía el método en PDF. Ahora también lo tiene en una app que se abre desde el navegador del celular, en <a href="https://app.metodotranquilito.online">app.metodotranquilito.online</a>. Funciona en un plan gratuito, sin costo mensual.</p>
+
+<div class="pieces">
+  <div class="piece">
+    <img src="app.png" alt="Pantalla de la app en el celular, en la noche 5 de 10 del plan" loading="lazy">
+    <h3>Así se ve la noche 5</h3>
+    <p class="why">Es la imagen de muestra que va en los mails.</p>
+  </div>
+  <div class="piece">
+    <h3>Qué encuentra la compradora</h3>
+    <ul>
+      <li><b>Su noche de hoy:</b> qué hacer y un botón para marcar que la terminó. Avanza a su ritmo; si una noche no puede, sigue desde donde estaba.</li>
+      <li><b>"¿Se despertó?":</b> un botón que le dice qué hacer en ese momento, según en qué noche esté.</li>
+      <li><b>Un diario</b> para ver cómo van las noches y un modo de luz baja para usar de madrugada.</li>
+      <li><b>Las clases y las guías</b>, con listas y tablas para completar.</li>
+      <li><b>Los 5 regalos</b>, abiertos y gratis, como promete la página de venta.</li>
+      <li><b>Las guías que todavía no tiene</b>, para comprarlas desde ahí al mismo precio de siempre.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Cómo decide qué ofrecer</h3>
+<p>El criterio de Matías es que <b>la app siempre ofrezca algo, sin repetir lo que la mamá ya compró</b>. Hoy funciona así:</p>
+<ul>
+  <li><b>Ofrece lo que puede necesitar en esa etapa.</b> Por ejemplo, siestas y brazos durante el plan. Cuando lo termina, aparece "El siguiente paso".</li>
+  <li><b>La guía destacada cambia cada 2 días</b> y aparece un solo aviso por día.</li>
+  <li><b>El motivo para comprar ahora</b> sale de la noche que está viviendo, no de un reloj con una cuenta regresiva inventada.</li>
+  <li><b>Los precios no cambiaron.</b> Se ven al abrir la ficha de cada guía.</li>
+  <li><b>Si ya tiene todas las guías,</b> hace falta un producto nuevo para ofrecerle. Todavía no existe.</li>
+</ul>
+
+<h3>Las 4 versiones</h3>
+<div class="tablewrap"><table>
+<tr><th>Versión</th><th>Cuándo</th><th>Qué cambió</th></tr>
+<tr><td><b>1</b></td><td>Lun 30-11, 15:45</td><td>Se publicó conectada a la tienda: cuando se aprueba una compra, la app da el acceso sola. Esa tarde se sumaron los colores de la marca, la dirección propia y los 5 regalos.</td></tr>
+<tr><td><b>2</b></td><td>Lun 30-11, 18:16</td><td>Se puede avanzar a su ritmo, completar las guías y ver el diario con barras. También se corrigió un paso del plan: decía "bajás un escalón" cuando es "subís".</td></tr>
+<tr><td><b>3</b></td><td>Lun 30-11, 18:47</td><td>Las guías se ordenan según los problemas que van apareciendo. Cada una tiene una ficha que explica para qué sirve.</td></tr>
+<tr><td><b>4</b></td><td>Mar 1-12, 00:10</td><td>Solo ofrece lo que falta, va rotando las ofertas y registra cada compra por separado.</td></tr>
+</table></div>
+<ul>
+  <li><b>Pruebas:</b> la versión 4 pasó las 23 pruebas generales y otras 8 de compras y devoluciones, hechas con datos de prueba en la app publicada. Las 7 compradoras conservan todo lo que habían comprado.</li>
+  <li><b>Control automático:</b> se agregó un aviso por si la app no responde o no registra una venta.</li>
+  <li><b>Páginas de pago de las guías sueltas:</b> cada una de las 8 tiene ahora su propio texto. Antes decían "5 bonus GRATIS", que corresponde solo a la compra del Método.</li>
+</ul>
+<div class="note"><b>Lo que falta probar:</b> usarla en un celular de verdad (hasta ahora se revisó en una pantalla simulada de ese tamaño) y hacer una compra y una devolución reales. Además, las noches que marca la mamá se guardan en su celular: si lo cambia, las pierde.</div>
+
+<h2>3. Los mails</h2>
+<ul>
+  <li><b>Botón directo:</b> los 10 mails para compradoras que tienen botón ahora llevan a la app. Lo probamos con un mail real hasta entrar.</li>
+  <li><b>Más rápido:</b> nuestro mail de entrega sale 1 minuto después de la compra. Antes salía a los 5.</li>
+  <li><b>Misma imagen:</b> los 19 mails ya tienen los colores y el logo de la marca.</li>
+  <li><b>Aviso a las 7 compradoras:</b> el lunes 30-11 les contamos que tienen acceso a la app. Los 7 mails llegaron, pero hasta ahora no entró ninguna.</li>
+  <li><b>12 mails reescritos:</b> ahora cada uno aclara para qué noche sirve. Es importante porque los mails siguen la fecha de compra y la app sigue el ritmo de cada mamá.</li>
+  <li><b>Falta un paso a mano en Brevo:</b> cambiar el asunto de los mails de los días 1, 3 y 7, y revisar los 8 de "noche a noche". Descubrimos que el asunto cargado en la automatización reemplaza al del mail. No tenemos confirmado que ya se haya hecho.</li>
+</ul>
+
+<h2>4. Que cada compradora gaste más</h2>
+<p>De las 7 compradoras, 2 sumaron un extra en el carrito y ninguna compró las ofertas que aparecen después de pagar. No sabemos cuántas llegaron a verlas, así que todavía no se puede decir que no gusten.</p>
+<div class="tablewrap"><table>
+<tr><th>Tema</th><th>Cómo está</th><th></th></tr>
+<tr><td><b>Investigación</b></td><td>Se estudió cómo logran más ingresos por compra los negocios que mejor venden. La conclusión: en vez de sumar otro PDF, conviene ofrecer algo que resuelva <b>el problema que viene después</b>, como un plan a medida.</td><td><span class="tag on">Hecha</span></td></tr>
+<tr><td><b>Plan a medida</b></td><td>La mamá responde 14 preguntas y recibe un plan para su caso. Está armado y probado en una vista previa, y generar cada plan no tiene costo. El precio propuesto es $47.990. Faltan la foto, crear el producto, probar la entrega y el OK de Matías.</td><td><span class="tag warnt">Sin aprobar</span></td></tr>
+<tr><td><b>Nuevo orden de ofertas después de pagar</b></td><td>La propuesta es: guía de $27.990 → plan a medida de $47.990 → guía de $18.990, con opciones más baratas si dice que no. Matías tiene cambios para sumar. También hay que actualizar textos de las ofertas cargadas hoy, porque algunos ya no coinciden con la app.</td><td><span class="tag warnt">Sin aprobar</span></td></tr>
+<tr><td><b>Suscripción mensual</b></td><td>Por ahora es solo una idea para planear y no tiene precio. Hay que pensarla bien: la página de venta promete "Sin suscripción", y lo que ya se compró no puede pasar a ser pago.</td><td><span class="tag off">Solo idea</span></td></tr>
+<tr><td><b>Precios tachados en la app</b></td><td>Se analizó mostrar más guías con 50 % OFF y también armar un pack. Matías decidió dejar los precios tachados como están y descartar el pack.</td><td><span class="tag on">Decidido</span></td></tr>
+<tr><td><b>Recupero de ventas con IA</b></td><td>Es una función de Impultienda para recuperar ventas que no se completaron. Matías decidió activarla y confirmó que quedó activa. No tenemos anotados el costo, el tope de descuento ni si alcanza a todas las tiendas.</td><td><span class="tag on">Activado</span></td></tr>
+</table></div>
+
+<h2>5. Test 5: cómo está cada pieza</h2>
+<p>Son 5 ideas que nunca usamos. Cada una parte de anuncios que las dos marcas que más seguimos mantienen activos desde hace 14 días o más. Matías decidió que eso alcanza para probarlas. Cada pieza tiene un estilo propio porque <b>Meta agrupa los anuncios parecidos</b>: cambiar solo el texto o el tamaño no cuenta como un anuncio nuevo.</p>
+<div class="tablewrap"><table>
+<tr><th>Pieza</th><th>A dónde lleva</th><th>Estado</th></tr>
+<tr><td><b>Carrusel</b> "¿Tus noches se ven así?" (antes y después)</td><td>Página de venta</td><td><span class="tag win">Aprobado</span></td></tr>
+<tr><td><b>Imagen</b> sobre los errores que empeoran el sueño</td><td>Página de venta</td><td><span class="tag win">Aprobada</span></td></tr>
+<tr><td><b>Video corto 3D</b> "¿Por qué se despierta?"</td><td>Test del sueño</td><td><span class="tag warnt">Falta el OK final</span><div class="why">Se sacó una manta que aparecía sobre el bebé.</div></td></tr>
+<tr><td><b>Mamá que habla a cámara</b> (hecha con IA)</td><td>Página de venta</td><td><span class="tag warnt">Falta el OK final</span><div class="why">Va por la versión 6. Se corrigieron los silencios del final.</div></td></tr>
+<tr><td><b>Novela animada 3D</b> sobre el bebé que se despierta en la cuna</td><td>Página de venta</td><td><span class="tag warnt">Sin terminar</span><div class="why">Hay que generar 5 escenas con las voces y los gestos corregidos, y volver a armar el video. El gasto de USD 1,50 está autorizado, pero la herramienta no tiene saldo.</div></td></tr>
+</table></div>
+
+<h3>Las 2 piezas aprobadas</h3>
+<div class="pieces">
+  <div class="piece">
+    <div class="strip">
+      <img src="t5-car-1.jpg" alt="Tarjeta 1: ¿Tus noches se ven así? ¿Y si fuesen así?" loading="lazy"><img src="t5-car-2.jpg" alt="Tarjeta 2: ¿Las noches de tu bebé se ven así? ¿Y si fuesen así?" loading="lazy"><img src="t5-car-3.jpg" alt="Tarjeta 3: ¿Tu tiempo en pareja se ve así? ¿Y si fuese así?" loading="lazy"><img src="t5-car-4.jpg" alt="Tarjeta 4: Si querés mejorar el sueño de tu bebé y recuperar tus noches" loading="lazy">
+    </div>
+    <h3>¿Tus noches se ven así?</h3>
+    <p class="why">Carrusel de 4 tarjetas (deslizá).</p>
+  </div>
+  <div class="piece">
+    <img src="t5-imagen.jpg" alt="Imagen: Dejá de acostar a tu bebé más tarde pensando que eso lo va a hacer dormir mejor" loading="lazy">
+    <h3>Dejá de acostarlo más tarde</h3>
+    <p class="why">Imagen sobre un error común.</p>
+  </div>
+</div>
+<p class="why">Como siempre, la tanda se carga en pausa y la prende Matías. Los videos sin aprobar y los anuncios de otras marcas no se publican acá.</p>
+
+<h2>6. El mercado</h2>
+<p>Hicimos tres revisiones: el 21, el 24 y el 27 de noviembre.</p>
+<ul>
+  <li><b>La copia de nuestro nombre:</b> el 21-11 ya no tenía anuncios y su tienda no abría. El 24-11 seguía igual y no encontramos copias nuevas en ninguna de las tres revisiones. Impultienda no nos confirmó si fue por la denuncia.</li>
+  <li><b>21-11:</b> había unas 15 tiendas en pesos casi iguales, lanzadas en menos de una semana. En esos días también nos salió más caro mostrar los anuncios: de USD 6,20 a entre USD 8 y 10,90 cada mil vistas. Coincide con la llegada de esas tiendas, pero no está probado que sea por eso.</li>
+  <li><b>24-11:</b> varias ya habían apagado todos sus anuncios.</li>
+  <li><b>27-11:</b> apareció otro grupo, con menos de 8 días de anuncios y precios de $14.990 a $24.990. Nuestro precio, $18.990, queda en el medio. Todas hablan del bebé que se despierta en la cuna.</li>
+  <li><b>Conclusión:</b> todavía ninguna tienda en pesos que venda algo como lo nuestro mantiene muchos anuncios durante el tiempo suficiente. Las marcas grandes de afuera siguen activas.</li>
+</ul>
+
+<h2>7. Redes (orgánico)</h2>
+<ul>
+  <li><b>Semana del 1 al 7 de diciembre:</b> hay 14 reels y 7 carruseles revisados, sin costo. <a href="https://matias3344.github.io/metodo-tranquilito-contenido/">Se pueden ver acá</a>.</li>
+  <li><b>Falta programarlas a mano:</b> el lunes 30-11 había 0 de 21 programadas. No usamos clics automáticos en Meta Business Suite porque pueden hacer que Meta restrinja la página o el perfil. <b>La primera es hoy, martes 1-12, a las 12:00.</b></li>
+  <li><b>Semana del 17 al 23-11:</b> las 21 publicaciones figuran como programadas, pero no pudimos comprobar si salieron ni medir cómo les fue.</li>
+  <li><b>Semana del 24 al 30-11:</b> no encontramos publicaciones preparadas para esos días.</li>
+</ul>
+
+<h2>8. Aprendizajes y herramientas</h2>
+<ul>
+  <li><b>Nivel Avanzado de la escuela:</b> se pagó el 24-11 y se estudió pensando en nuestro negocio. Para nosotros, primero hay que lograr que cada compra deje más y hacer anuncios bien distintos. Después viene aumentar la inversión y, más adelante, vender en otros países. Ya están agendadas las charlas individuales con los dos profesores.</li>
+  <li><b>Robot para los tests de anuncios:</b> Matías eligió cuál usar, solo para Argentina. Aplica nuestras reglas para recomendar qué apagar y qué dejar, pero <b>es una simulación: no está conectado a Meta ni puede cambiar nada</b>. Pasó sus 18 pruebas y, con datos de tests anteriores, llegó a los mismos 7 apagados que hicimos nosotros y dejó el video upa. Todavía falta probar con datos reales la regla que mira los últimos 3 días.</li>
+  <li><b>Orden de los productos:</b> en el carrito, los precios van de menor a mayor. En la app, en cambio, el orden sigue los problemas que la mamá va teniendo.</li>
+  <li><b>Al tomar como modelo un anuncio que funciona,</b> hay que mirar el video entero: gestos, duración, voces y a qué página lleva. En el Test 5 esto obligó a hacer varias correcciones.</li>
+</ul>
+
+<h2>9. Lo que sigue, en orden</h2>
+<ul class="check">
+  <li><b>Pago de Meta (Matías):</b> regularizarlo y comprobar que la cuenta quede activa. Después vamos a leer los gastos y el estado real de los Tests 3 y 4. El Test 4 sigue con las reglas de siempre: se apaga con USD 10 sin ventas o con USD 13 si tiene 1 sola.</li>
+  <li><b>Redes, hoy antes de las 12:00 (Matías):</b> programar las publicaciones de la semana si todavía no se hizo. Si a una se le pasó la hora, hay que darle otra fecha. También falta definir cómo las vamos a programar y medir de ahora en adelante.</li>
+  <li><b>Que las compradoras entren a la app:</b> es lo próximo que vamos a trabajar, empezando por los mails. Si no entran, no podemos saber si la app les sirve ni si vende.</li>
+  <li><b>Asuntos en Brevo y prueba en un celular real (Matías):</b> terminar los dos pasos pendientes.</li>
+  <li><b>Ofertas después de pagar:</b> sumar los cambios de Matías, cerrar la propuesta y pedir su OK antes de publicar.</li>
+  <li><b>Test 5:</b> cuando haya saldo, terminar la novela. Después faltan el OK de los 3 videos y la carga en pausa.</li>
+  <li><b>Robot:</b> cuando Meta permita leer la cuenta, probarlo varios días sin que cambie nada. Después Matías decide si se usa.</li>
+  <li><b>Página de venta:</b> este período no tuvo cambios.</li>
+  <li><b>Encuesta a las compradoras:</b> no tenemos respuestas guardadas. Falta revisar la casilla de mail. Seguimos sin testimonios de compradoras.</li>
+  <li><b>Mercado:</b> la próxima revisión está prevista para esta semana.</li>
+</ul>
+
+<footer>Fuentes: registro de ventas de la tienda y base de datos de la app, sin cuentas de prueba (leídos el 1-12 a la madrugada); estado de la cuenta en Meta (1-12); Biblioteca de Anuncios de Meta (21, 24 y 27-11); Brevo (30-11), y el registro diario de trabajo. El gasto de USD 211 es aproximado y corresponde al 24-11, porque Meta no permite leer uno más nuevo. Los precios con $ están en pesos argentinos.</footer>
+</div>
+</body>
+</html>
