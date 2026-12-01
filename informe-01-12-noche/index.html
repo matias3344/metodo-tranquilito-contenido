@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test 5 y cuenta de Meta · Método Tranquilito</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2; --card:#ffffff; --ink:#2a2733; --muted:#6d6878; --line:#e8e2d8;
+  --acc:#5b4b9a; --acc-soft:#ece8f7; --ok:#2f7d55; --ok-soft:#e3f2ea;
+  --warn:#a5661c; --warn-soft:#fbefdc; --bad:#a83a3a; --bad-soft:#f8e3e3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17151c; --card:#211f28; --ink:#ece9f2; --muted:#a39fb0; --line:#34303f;
+    --acc:#b3a5ef; --acc-soft:#2d2840; --ok:#7fd1a5; --ok-soft:#1d3329;
+    --warn:#e8b26a; --warn-soft:#3a2e1c; --bad:#ef8f8f; --bad-soft:#3d2222;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17151c; --card:#211f28; --ink:#ece9f2; --muted:#a39fb0; --line:#34303f;
+  --acc:#b3a5ef; --acc-soft:#2d2840; --ok:#7fd1a5; --ok-soft:#1d3329;
+  --warn:#e8b26a; --warn-soft:#3a2e1c; --bad:#ef8f8f; --bad-soft:#3d2222;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:32px 16px 80px}
+header .kicker{color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+h1{font-size:30px;line-height:1.2;margin:6px 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+h2{font-size:22px;margin:44px 0 12px;padding-top:8px;border-top:2px solid var(--line)}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0}
+.tldr{background:var(--acc-soft);border-color:transparent}
+.tldr li{margin:6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;line-height:1.2}
+.kpi span{color:var(--muted);font-size:13px}
+.tablewrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.on{background:var(--ok-soft);color:var(--ok)}
+.off{background:var(--line);color:var(--muted)}
+.win{background:var(--ok-soft);color:var(--ok)}
+.warnt{background:var(--warn-soft);color:var(--warn)}
+.day{border-left:4px solid var(--acc);padding-left:14px;margin:18px 0}
+.day h3{margin-top:0}
+.day ul{padding-left:18px;margin:6px 0}
+.day li{margin:7px 0}
+.why{color:var(--muted);font-size:14px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.ba div{border-radius:10px;padding:10px 12px;font-size:14px}
+.ba .b{background:var(--bad-soft)}
+.ba .a{background:var(--ok-soft)}
+.ba small{display:block;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.06em;opacity:.8}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+.rule .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--acc);color:var(--card);display:grid;place-items:center;font-weight:800;font-size:13px}
+.note{background:var(--warn-soft);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
+ul.check{list-style:none;padding:0}
+ul.check li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line)}
+ul.check li:before{content:"→";position:absolute;left:4px;color:var(--acc);font-weight:800}
+footer{color:var(--muted);font-size:13px;margin-top:48px}
+@media (max-width:560px){h1{font-size:24px}.ba{grid-template-columns:1fr}}
+</style>
+<style>
+.pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.piece{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.piece video,.piece img{width:100%;border-radius:10px;display:block;background:#000}
+.piece h3{margin:10px 0 4px;font-size:16px}
+.piece .why{margin:4px 0}
+.copy{white-space:pre-line;font-size:13px;background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:8px}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.strip img{flex:0 0 78%;scroll-snap-align:start;width:78%}
+a{color:var(--acc)}
+@media (max-width:560px){table{min-width:0}th,td{padding:8px 6px}td{overflow-wrap:anywhere}td:first-child{min-width:76px;overflow-wrap:normal}.tag{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Método Tranquilito · Informe para Maca y Karen</div>
+  <h1>El Test 5 está aprobado y la cuenta de Meta volvió a estar activa</h1>
+  <p class="sub">Martes 1-12, de la madrugada a las 20:30 (hora de Argentina). Sigue al <a href="../informe-01-12/">informe de la madrugada</a>. Lo que pase después de las 20:30 no está incluido.</p>
+</header>
+
+<div class="card tldr">
+  <strong>En 30 segundos</strong>
+  <ul>
+    <li><b>La cuenta de Meta está activa otra vez.</b> Estaba frenada por un pago pendiente. Matías cargó saldo hoy y lo comprobamos en Meta a las 20:23 y de nuevo a las 20:25.</li>
+    <li><b>Las 5 piezas del Test 5 están terminadas y aprobadas.</b> Se pueden ver más abajo, con el porqué de cada una.</li>
+    <li><b>Todavía no se están mostrando.</b> Los videos y parte de las imágenes ya están en Meta, pero falta crear los anuncios. La carga se puede retomar desde las 21:15. Matías ya autorizó prenderlos al terminar.</li>
+    <li><b>Después se apaga el Test 4.</b> El video "upa" del Test 3, que tuvo 2 ventas, por ahora sigue prendido.</li>
+    <li><b>Seguimos en 7 ventas.</b> No hubo ventas nuevas.</li>
+    <li><b>Corregimos un número:</b> en total se gastaron <b>USD 181,36</b> en anuncios, no los ~USD 211 del informe anterior.</li>
+  </ul>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><b>Activa</b><span>cuenta de Meta, a las 20:25</span></div>
+  <div class="kpi"><b>5 de 5</b><span>piezas del Test 5 aprobadas</span></div>
+  <div class="kpi"><b>USD 181,36</b><span>gastados en anuncios desde el arranque, según Meta</span></div>
+  <div class="kpi"><b>7</b><span>ventas en total: unos USD 26 de publicidad por venta</span></div>
+</div>
+
+<h2>1. Qué pasó con la cuenta y cómo se solucionó</h2>
+<p>El problema era el pago. No cambiamos de cuenta: seguimos con la misma cuenta y la misma campaña, con todo su historial.</p>
+<div class="tablewrap"><table>
+<tr><th>Cuándo</th><th>Qué pasó</th></tr>
+<tr><td><b>Sáb 21-11, 03:45</b></td><td>Vimos que Meta marcaba un pago pendiente. Los 3 videos del Test 4 estaban aprobados y sin errores, pero no arrancaban. Los carruseles gastaban centavos. Lo más probable es que haya sido por el pago. <b>No duplicamos los anuncios,</b> porque eso no resolvía el pago.</td></tr>
+<tr><td><b>Mar 24-11</b></td><td>La publicidad seguía frenada, a la espera de que entrara plata. Mientras tanto avanzamos con la app, los mails y los anuncios nuevos.</td></tr>
+<tr><td><b>Mar 1-12, madrugada</b></td><td>El pago seguía sin saldar y Meta no nos dejaba leer los números.</td></tr>
+<tr><td><b>Mar 1-12, desde las 20:02</b></td><td>Mientras Matías se ocupaba del saldo, empezamos a subir los archivos del Test 5. El pago pendiente no impedía subirlos.</td></tr>
+<tr><td><b>Mar 1-12, 20:22</b></td><td>Matías avisó que <b>ya había cargado saldo</b>. A las 20:23 la cuenta figuraba <span class="tag on">Activa</span> y ya pudimos leer los números.</td></tr>
+</table></div>
+<div class="note"><b>Falta ver si los anuncios vuelven a mostrarse.</b> Que la cuenta esté activa no lo asegura. A las 20:25, los 6 conjuntos prendidos (el grupo donde va cada anuncio) llevaban USD 0 gastados en el día. Son los 5 del Test 4 y el video upa. Entre todos pueden gastar hasta unos USD 30 por día, así que hay que seguirlos de cerca hasta apagar el Test 4.</div>
+
+<h3>Lo que ahora sí podemos ver</h3>
+<div class="tablewrap"><table>
+<tr><th>Test</th><th>Gasto</th><th>Cómo está</th></tr>
+<tr><td><b>Test 1</b></td><td class="n">USD 57,16</td><td>Apagado</td></tr>
+<tr><td><b>Test 2</b></td><td class="n">USD 59,55</td><td>Apagado</td></tr>
+<tr><td><b>Test 3</b></td><td class="n">USD 58,16</td><td>Solo sigue prendido el <b>video upa</b>: USD 14,59 y 2 ventas, unos USD 7,30 por venta</td></tr>
+<tr><td><b>Test 4</b></td><td class="n">USD 6,49</td><td>Los 5 anuncios siguen prendidos. Ninguno gastó más de USD 1,64</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>USD 181,36</b></td><td>Coincide con el total de la cuenta</td></tr>
+</table></div>
+<ul>
+  <li><b>Por qué cambia el total:</b> los USD 211 eran un dato aproximado que anotamos el 24-11. No encontramos de dónde salió la diferencia. Desde ahora usamos el gasto que muestra Meta, que puede no incluir los impuestos de la tarjeta.</li>
+  <li><b>Qué significa:</b> cada venta costó unos <b>USD 26</b> en publicidad, no USD 30. Al 24-11, cada venta nos dejaba unos USD 12,50, así que <b>seguimos perdiendo plata</b>. Necesitamos ventas más baratas y que cada compradora gaste más.</li>
+  <li><b>El Test 4 no mostró si funcionaba:</b> ningún anuncio llegó a los USD 10 que usamos para decidir. Se apaga por decisión de Matías para pasar al Test 5, <b>no porque haya fracasado</b>.</li>
+</ul>
+
+<h2>2. Por qué hicimos estos 5 anuncios</h2>
+<div class="card">
+  <div class="rule"><div class="num">1</div><div><b>Son ideas que no habíamos probado.</b> Las que ya nos dieron resultado, como "upa", quedaron en los tests anteriores.</div></div>
+  <div class="rule"><div class="num">2</div><div><b>Las ideas vienen de anuncios que siguen activos.</b> Las sacamos de las dos marcas que más seguimos, que las sostienen desde hace 14 días o más. Si alguien mantiene un anuncio mucho tiempo, es una buena señal, <b>pero no asegura que nos funcione a nosotros</b>.</div></div>
+  <div class="rule"><div class="num">3</div><div><b>Seguimos de cerca lo que les funciona:</b> las escenas, el ritmo, los gestos y el orden. Cambiamos la oferta y la identidad: el plan noche por noche, los $18.990, los 15 días de garantía y nuestros colores. No copiamos la cara de ninguna persona real.</div></div>
+  <div class="rule"><div class="num">4</div><div><b>Son bien distintos entre sí:</b> una novela 3D, un clip sin voz, una mamá a cámara, un carrusel y una imagen. Meta agrupa los anuncios parecidos, así que cambiar solo el texto no alcanza.</div></div>
+  <div class="rule"><div class="num">5</div><div><b>Cada anuncio lleva a lo que promete.</b> El clip ofrece un test gratis, así que va al test del sueño. Los otros 4 hablan de la solución y van a la página de venta. Evaluamos mandar la imagen al test, pero la dejamos en la página de venta porque habla de la garantía y nunca menciona el test.</div></div>
+</div>
+
+<h2>3. Las 5 piezas</h2>
+<p class="why">Acá los videos están más livianos para que carguen rápido; a Meta se suben en mejor calidad. Abajo de cada pieza está el texto que la acompaña. "Anuncio modelo" es el anuncio de otra marca que tomamos como guía.</p>
+
+<div class="pieces">
+  <div class="piece">
+    <video src="t5-novela.mp4" poster="p-novela.jpg" controls playsinline preload="none"></video>
+    <h3>1 · Novela 3D <span class="tag on">Página de venta</span></h3>
+    <p class="why"><b>De qué trata:</b> una mamá cuida las siestas y hace la rutina, pero su bebé se despierta 7 u 8 veces por noche. Una amiga le recomienda la guía. 66 segundos.</p>
+    <p class="why"><b>Por qué:</b> es para la mamá que siente que ya hace todo bien. La historia responde dos dudas comunes: "ya se le va a pasar" y "¿hay que dejarlo llorar?".</p>
+    <p class="why"><b>Anuncio modelo:</b> llevaba 116 días activo.</p>
+    <p class="why"><b>Qué corregimos hoy:</b> la cara de preocupación del principio, la voz de la amiga rubia, la coincidencia entre la voz y la boca, el ritmo, los subtítulos que tapaban caras y la música del final. Pasó de 77 a 66 segundos.</p>
+    <div class="copy">¿Cuántas veces se despertó tu bebé anoche? 😴
+El Método Tranquilito te dice qué hacer noche por noche, sin dejarlo llorar y sin destetarlo 🌙
+$18.990. 15 días de garantía ✅
+<b>Título:</b> Noche por noche — $18.990 🌙
+<b>Descripción:</b> 15 días de garantía. Sin preguntas ✅</div>
+  </div>
+
+  <div class="piece">
+    <video src="t5-clip.mp4" poster="p-clip.jpg" controls playsinline preload="none"></video>
+    <h3>2 · Clip 3D corto <span class="tag warnt">Test del sueño</span></h3>
+    <p class="why"><b>De qué trata:</b> el bebé duerme 3 o 4 horas seguidas y después se despierta cada hora. Invita a hacer el test gratis. 7 segundos, con música y sin voz.</p>
+    <p class="why"><b>Por qué:</b> deja una pregunta abierta, "¿por qué se despierta?", y el test ayuda a responderla. La marca que tomamos como guía suele usar videos cortos para llevar a su test.</p>
+    <p class="why"><b>Anuncio modelo:</b> este video llevaba solo 8 días activo. El mayor respaldo son otros anuncios de la misma marca que también llevan a su test: 55 días activos.</p>
+    <p class="why"><b>Qué corregimos:</b> sacamos una manta que aparecía sobre el bebé, para respetar las pautas de sueño seguro. También bajamos el texto para que no le tape la boca.</p>
+    <div class="copy">"¿Otra vez?"… y ni siquiera pasaron 2 horas 😮‍💨 Descubrí por qué tu bebé se sigue despertando con este test gratis 👇
+<b>Título:</b> ¿Otra noche sin dormir? Descubrí por qué
+<b>Descripción:</b> Miles de mamás ya tienen la respuesta</div>
+  </div>
+
+  <div class="piece">
+    <video src="t5-mama.mp4" poster="p-mama.jpg" controls playsinline preload="none"></video>
+    <h3>3 · Mamá a cámara <span class="tag on">Página de venta</span></h3>
+    <p class="why"><b>De qué trata:</b> mecerlo lo calma, pero no le enseña a dormir. La mamá está hecha con IA, no es una persona real. 39 segundos.</p>
+    <p class="why"><b>Por qué:</b> habla de algo que muchas mamás hacen todas las noches y aclara que el método no es dejarlo llorar.</p>
+    <p class="why"><b>Anuncio modelo:</b> llevaba 286 días activo, el de más tiempo de los cinco.</p>
+    <p class="why"><b>Qué corregimos hoy:</b> sacamos el "¿o no?", los subtítulos marcan cada palabra con nuestros colores y al final aparece un botón animado. Cuando nombra los 5 regalos, se ven sus tapas reales.</p>
+    <div class="copy">Mecerlo lo calma.
+Pero no le enseña a dormir.
+
+Y cuando siempre depende de tus brazos o de la teta,
+la que paga el precio sos vos — a la madrugada.
+
+Esto no es dejarlo llorar.
+Es enseñarle autonomía de forma respetuosa.
+
+Cuando aprende durante el día,
+la noche deja de ser una batalla.
+
+Menos despertares.
+Menos dependencia.
+Más descanso de verdad.
+
+👉 "Método Tranquilito: noche por noche"
+Acceso inmediato por $18.990
+
+Tocá Comprar y empezá hoy.
+<b>Título:</b> Tu bebé durmiendo mejor, noche por noche
+<b>Descripción:</b> Acceso inmediato</div>
+  </div>
+
+  <div class="piece">
+    <div class="strip">
+      <img src="t5-car-1.jpg" alt="Tarjeta 1: ¿Tus noches se ven así? ¿Y si fuesen así?" loading="lazy"><img src="t5-car-2.jpg" alt="Tarjeta 2: ¿Las noches de tu bebé se ven así? ¿Y si fuesen así?" loading="lazy"><img src="t5-car-3.jpg" alt="Tarjeta 3: ¿Tu tiempo en pareja se ve así? ¿Y si fuese así?" loading="lazy"><img src="t5-car-4.jpg" alt="Tarjeta 4: Si querés mejorar el sueño de tu bebé y recuperar tus noches" loading="lazy">
+    </div>
+    <h3>4 · Carrusel antes y después <span class="tag on">Página de venta</span></h3>
+    <p class="why"><b>De qué trata:</b> "¿Tus noches se ven así? ¿Y si fuesen así?". Son 4 tarjetas (deslizá para verlas).</p>
+    <p class="why"><b>Por qué:</b> el cambio se entiende de un vistazo, aun sin sonido: las noches, el bebé y la pareja.</p>
+    <p class="why"><b>Anuncio modelo:</b> llevaba 150 días activo.</p>
+    <p class="why"><b>Qué cuidamos:</b> la cuna está vacía, sin peluches ni mantas. Hay una versión cuadrada y otra vertical para historias. Al cargarlo vamos a comprobar si Meta acepta las dos en el mismo anuncio.</p>
+    <div class="copy">¿Cuántas veces se despertó tu bebé anoche? 😴
+El Método Tranquilito te dice qué hacer noche por noche, sin dejarlo llorar y sin destetarlo 🌙
+$18.990. 15 días de garantía ✅
+<b>En cada tarjeta:</b> Noche por noche — $18.990 🌙 · 15 días de garantía. Sin preguntas ✅</div>
+  </div>
+
+  <div class="piece">
+    <img src="t5-imagen.jpg" alt="Imagen: Dejá de acostar a tu bebé más tarde pensando que eso lo va a hacer dormir mejor a la noche" loading="lazy">
+    <h3>5 · Imagen "Dejá de acostarlo más tarde" <span class="tag on">Página de venta</span></h3>
+    <p class="why"><b>De qué trata:</b> un error común: acostarlo más tarde pensando que así va a dormir mejor. La mujer está hecha con IA.</p>
+    <p class="why"><b>Por qué:</b> si la mamá ya lo probó, se reconoce enseguida. También propone otro camino y habla de la garantía.</p>
+    <p class="why"><b>Anuncio modelo:</b> llevaba 90 días activo.</p>
+    <p class="why"><b>Qué corregimos hoy:</b> rehicimos la versión cuadrada para que el texto no tape la cara ni la mano. La vertical no cambió.</p>
+    <div class="copy">¿Cuántas veces se despertó tu bebé anoche? 😴
+El Método Tranquilito te dice qué hacer noche por noche, sin dejarlo llorar y sin destetarlo 🌙
+$18.990. 15 días de garantía ✅
+<b>Título:</b> Noche por noche — $18.990 🌙
+<b>Descripción:</b> 15 días de garantía. Sin preguntas ✅</div>
+  </div>
+</div>
+<p class="why"><b>Cuánto costó lo que hicimos hoy:</b> USD 2,41, por 8 escenas de la novela a USD 0,30 cada una y una imagen. El resto de las correcciones de hoy se hizo en la edición, sin costo. Este número no incluye lo que se gastó antes en el Test 5.</p>
+
+<h2>4. Cómo va la carga en Meta</h2>
+<div class="tablewrap"><table>
+<tr><th>Parte</th><th>Estado a las 20:30</th></tr>
+<tr><td>Los 3 videos y sus portadas</td><td><span class="tag win">Listos en Meta</span></td></tr>
+<tr><td>Carrusel, versión cuadrada</td><td>3 tarjetas listas; falta terminar la cuarta</td></tr>
+<tr><td>Carrusel vertical (4 tarjetas) e imagen (2 versiones)</td><td><span class="tag warnt">Subidas, falta el último paso</span></td></tr>
+<tr><td>Los 5 anuncios, cada uno en su conjunto</td><td><span class="tag warnt">Falta crearlos</span></td></tr>
+</table></div>
+<ul>
+  <li><b>Por qué frenamos a mitad de camino:</b> tenemos un límite propio de 25 cambios por hora en Meta y lo alcanzamos a las 20:13. Meta no rechazó nada. Lo respetamos porque muchos cambios seguidos pueden hacer que revise la cuenta. No calculamos antes que la carga completa necesitaba más cambios; la próxima vez lo vamos a calcular antes de empezar.</li>
+  <li><b>Presupuesto:</b> USD 5 por día para cada anuncio, o sea, <b>USD 25 por día</b>. Con el video upa son USD 30.</li>
+  <li><b>Dónde y a quién:</b> en Argentina, en Facebook e Instagram. Le sugerimos a Meta personas de 24 a 45 años, pero puede mostrarlos desde los 18. No elegimos intereses, igual que en los anuncios anteriores que revisamos.</li>
+  <li><b>Misma campaña y mismas etiquetas:</b> cada anuncio va a llevar su etiqueta de Utmify, para saber de cuál vino cada venta. Todos usan el botón "Más información".</li>
+</ul>
+
+<h2>5. Lo que sigue, en orden</h2>
+<ul class="check">
+  <li><b>Desde las 21:15, terminar la carga:</b> crear los 5 anuncios y revisarlos uno por uno (texto, enlace, público, presupuesto y etiquetas). Si uno da error, los demás siguen y ese queda sin publicar. Puede que haya que hacerlo en dos partes, con una hora en el medio.</li>
+  <li><b>Prender el Test 5.</b> Matías ya lo autorizó. Si Meta no acepta los dos formatos del carrusel, se prenden los otros 4 y Matías decide qué hacer con ese.</li>
+  <li><b>Apagar los 5 anuncios del Test 4.</b> El video upa sigue, porque nuestra regla es mantener los que tienen 2 ventas o más. Solo se apaga si Matías lo decide.</li>
+  <li><b>Revisar que arranquen:</b> que Meta los apruebe y empiecen a gastar.</li>
+  <li><b>Usar la regla de siempre:</b> cada anuncio se apaga al llegar a USD 10 sin ventas o a USD 13 con una sola. Si tiene 2 o más, sigue. Antes de eso, no sacamos conclusiones. El control automático hay que volver a activarlo al prenderlos y solo funciona mientras su chat esté abierto.</li>
+  <li><b>Contar las ventas de la tienda,</b> no las que informa Meta.</li>
+</ul>
+
+<h2>6. Qué más cambió desde la madrugada</h2>
+<ul>
+  <li><b>Redes:</b> la semana del 1 al 7 de diciembre <b>quedó programada y comprobada</b>: 21 publicaciones (16 reels y 5 carruseles), cada una en Facebook e Instagram. Salen a las 12:00, 18:00 y 21:30. El informe anterior decía que faltaba programarlas y todavía contaba 14 reels y 7 carruseles.</li>
+  <li><b>App:</b> esta noche volvimos a revisarla. Las 7 compradoras tienen acceso, pero todavía no entró ninguna. Lograr que entren sigue pendiente.</li>
+</ul>
+
+<footer>Fuentes: Meta (estado de la cuenta y gasto, leídos el 1-12 a las 20:25); registro de compras y accesos de la app, sin cuentas de prueba (1-12, cerca de las 20:30; cubre desde el 30-11 y se suma a las 7 ventas anteriores); control de las publicaciones programadas (1-12, 03:35), y el registro diario de trabajo. Los días de los anuncios modelo son los que llevaban activos cuando los estudiamos, el 24-11. Los gastos en publicidad están en dólares y los precios con $, en pesos argentinos.</footer>
+</div>
+</body>
+</html>
